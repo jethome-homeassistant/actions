@@ -50,7 +50,7 @@ runs:
         if [[ ! -z "$GITHUB_EVENT_INPUTS_VERSION" ]]; then
           version="$GITHUB_EVENT_INPUTS_VERSION"
 
-        elif [[ "${version}" =~ (master|main) && "$INPUTS_TYPE" =~ (supervisor|plugin|generic|landingpage) ]]; then
+        elif [[ "${version}" =~ (master|main|master-jethub|main-jethub) && "$INPUTS_TYPE" =~ (supervisor|plugin|generic|landingpage) ]]; then
           today="$(date --utc '+%Y-%m-%d')"
           midnight_timestamp="$(date --utc +%s --date=$today)"
           calver_date="$(date --utc --date=$today '+%Y.%-m')"
@@ -85,6 +85,7 @@ runs:
 
         echo "stable=$stable" >> "$GITHUB_OUTPUT"
         echo "version=$version" >> "$GITHUB_OUTPUT"
+        echo "stable=$stable version=$version"
 
     - shell: bash
       id: channel
