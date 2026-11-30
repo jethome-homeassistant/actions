@@ -3,7 +3,9 @@ name: Verify actions lockfile
 on:
   push:
     branches:
-      - master
+      - master-jethub
+      - "v*"
+    tags: ["*"]
     paths:
       - ".github/workflows/**"
       - "hassfest/**"
@@ -11,7 +13,10 @@ on:
       - "waitforjob/**"
   pull_request:
     branches:
-      - master
+      - master-jethub
+  release:
+    types: ["published"]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -23,7 +28,7 @@ permissions:
 jobs:
   verify:
     name: Verify actions lockfile
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER }}
     env:
       GH_ACTIONS_LOCK_VERSION: v0.5.0
     steps:

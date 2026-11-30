@@ -2,13 +2,17 @@ name: Test hassfest
 
 on:
   pull_request:
-    branches: ["master"]
+    branches: ["master-jethub"]
   push:
-    branches: ["master"]
+    branches: ["master-jethub", "v*"]
+    tags: ["*"]
+  release:
+    types: ["published"]
+  workflow_dispatch:
 
 jobs:
   hassfest:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER }}
     name: hassfest
     steps:
       - name: Check out the repository
