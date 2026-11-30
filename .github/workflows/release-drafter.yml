@@ -3,11 +3,16 @@ name: Release Drafter
 on:
   push:
     branches:
-      - master
+      - master-jethub
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
 
 jobs:
   update_release_draft:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER }}
     name: Release Drafter
     steps:
       - name: Check out the repository

@@ -2,13 +2,17 @@ name: Test Helpers
 
 on:
   pull_request:
-    branches: ["master"]
+    branches: ["master-jethub"]
   push:
-    branches: ["master"]
+    branches: ["master-jethub", "v*"]
+    tags: ["*"]
+  release:
+    types: ["published"]
+  workflow_dispatch:
 
 jobs:
   jq:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER }}
     name: jq
     steps:
       - name: Check out the repository
@@ -23,7 +27,7 @@ jobs:
           path: test_files
 
   version:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER }}
     name: version
     steps:
       - name: Check out the repository
@@ -41,11 +45,12 @@ jobs:
           fi
 
       - name: Validate stable output
+        env:
+          STABLE: ${{ steps.version.outputs.stable }}
+          EXPECTED_STABLE: ${{ github.event_name == 'release' && 'true' || 'false' }}
         run: |
-          echo "${{ steps.version.outputs.stable }}";
-          if [[ '${{ steps.version.outputs.stable }}' == '"true"' ]]; then
-            exit 1
-          fi
+          echo "$STABLE"
+          [[ "$STABLE" == "$EXPECTED_STABLE" ]]
 
       - name: Validate channel output
         run: |
@@ -62,7 +67,7 @@ jobs:
           fi
 
   info:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER }}
     name: info
     strategy:
       fail-fast: False
