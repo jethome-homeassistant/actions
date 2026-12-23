@@ -67,7 +67,7 @@ runs:
         elif [[ "${version}" == "merge" && "$INPUTS_TYPE" =~ (supervisor|plugin|generic|landingpage) ]]; then
           version="${{ github.sha }}"
 
-        elif [[ "${version}" == "dev" && "$INPUTS_TYPE" == "core" ]]; then
+        elif [[ "${version}" =~ ^(dev|dev-jethub)$ && "$INPUTS_TYPE" == "core" ]]; then
           python3 -m pip install uv
           uv pip install packaging tomli
           uv pip install .
